@@ -1,0 +1,128 @@
+/* ==========================================================================
+   Yousef Bazara — Design Tokens (single source of truth)
+   Direction: light, clean, SaaS-style. Royal blue + sky accent, navy for contrast.
+   Usage: linked from /css/tokens.css (font paths point to ../assets/fonts).
+   then build every component using ONLY these variables. No raw hex in components.
+   ========================================================================== */
+
+/* ---------- Fonts (self-hosted, files live in /assets/fonts) ---------- */
+@font-face{font-family:"Inter";font-weight:400;font-display:swap;src:url("../assets/fonts/inter-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:"Inter";font-weight:500;font-display:swap;src:url("../assets/fonts/inter-latin-500-normal.woff2") format("woff2")}
+@font-face{font-family:"Inter";font-weight:600;font-display:swap;src:url("../assets/fonts/inter-latin-600-normal.woff2") format("woff2")}
+@font-face{font-family:"Inter";font-weight:700;font-display:swap;src:url("../assets/fonts/inter-latin-700-normal.woff2") format("woff2")}
+@font-face{font-family:"Inter";font-weight:800;font-display:swap;src:url("../assets/fonts/inter-latin-800-normal.woff2") format("woff2")}
+@font-face{font-family:"IBM Plex Sans Arabic";font-weight:400;font-display:swap;src:url("../assets/fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2") format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F}
+@font-face{font-family:"IBM Plex Sans Arabic";font-weight:500;font-display:swap;src:url("../assets/fonts/ibm-plex-sans-arabic-arabic-500-normal.woff2") format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F}
+@font-face{font-family:"IBM Plex Sans Arabic";font-weight:600;font-display:swap;src:url("../assets/fonts/ibm-plex-sans-arabic-arabic-600-normal.woff2") format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F}
+@font-face{font-family:"IBM Plex Sans Arabic";font-weight:700;font-display:swap;src:url("../assets/fonts/ibm-plex-sans-arabic-arabic-700-normal.woff2") format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F}
+
+:root{
+  /* ---------- Brand colors ---------- */
+  --c-blue-700:#154A96;      /* pressed / deep links */
+  --c-blue-600:#1D5FBE;      /* PRIMARY: buttons, links, key shapes */
+  --c-blue-500:#2A8EDB;      /* hover / gradient mid */
+  --c-sky-400:#38BDF8;       /* ACCENT: highlights, numbers on dark, focus ring */
+  --c-sky-100:#E6F4FE;       /* tints: chips, icon backgrounds */
+  --c-navy-900:#0A1633;      /* darkest: text on light, dark cards */
+  --c-navy-800:#10275A;      /* dark sections background */
+  --c-navy-700:#132A55;      /* dark section cards */
+
+  /* ---------- Neutrals (cool, slightly blue) ---------- */
+  --c-ink:#0B1B3A;           /* headings on light */
+  --c-text:#2B3A5A;          /* body on light */
+  --c-muted:#5B6B8C;         /* secondary text on light (AA on white) */
+  --c-line:#E3EAF6;          /* borders / dividers on light */
+  --c-surface:#F6F9FE;       /* alternate section background */
+  --c-white:#FFFFFF;
+
+  /* On-dark text */
+  --c-on-dark:#FFFFFF;
+  --c-on-dark-2:#C9D6EE;     /* body on navy */
+  --c-on-dark-3:#8FA6CF;     /* captions on navy */
+  --c-line-dark:#2A4171;
+
+  /* ---------- Semantic aliases (use these in components) ---------- */
+  --bg:var(--c-white);
+  --bg-alt:var(--c-surface);
+  --bg-dark:var(--c-navy-800);
+  --fg:var(--c-text);
+  --fg-strong:var(--c-ink);
+  --fg-muted:var(--c-muted);
+  --primary:var(--c-blue-600);
+  --primary-hover:var(--c-blue-700);
+  --accent:var(--c-sky-400);
+  --border:var(--c-line);
+  --focus:var(--c-sky-400);
+
+  --grad-primary:linear-gradient(135deg,#1D5FBE 0%,#38BDF8 100%);
+  --grad-hero:radial-gradient(900px 480px at 85% -10%,rgba(56,189,248,.18),transparent 60%),
+              radial-gradient(700px 420px at 0% 0%,rgba(29,95,190,.10),transparent 60%);
+  --grad-dark:linear-gradient(180deg,#1D5FBE 0%,#132A56 100%);
+
+  /* ---------- Typography ---------- */
+  --font-ar:"IBM Plex Sans Arabic","Inter",system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;
+  --font-en:"Inter","IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  --font-body:var(--font-ar);              /* html[lang=en] switches to --font-en */
+
+  /* fluid type scale (min, preferred, max) */
+  --fs-display:clamp(2.5rem,1.6rem + 4vw,4.5rem);    /* hero H1 */
+  --fs-h2:clamp(1.9rem,1.3rem + 2.2vw,3rem);
+  --fs-h3:clamp(1.25rem,1.1rem + .6vw,1.5rem);
+  --fs-lead:clamp(1.1rem,1rem + .4vw,1.3rem);
+  --fs-body:1.0625rem;                               /* 17px */
+  --fs-small:.9375rem;
+  --fs-caption:.8125rem;
+  --fs-stat:clamp(2.25rem,1.6rem + 2.4vw,3.5rem);    /* big numbers */
+  --lh-tight:1.15;
+  --lh-heading:1.3;
+  --lh-body:1.85;                                    /* Arabic needs generous line height */
+  --lh-body-en:1.65;
+  --fw-regular:400;--fw-medium:500;--fw-semibold:600;--fw-bold:700;--fw-extra:800;
+  /* Arabic: letter-spacing is ALWAYS 0 (any tracking breaks letter joining). */
+
+  /* ---------- Spacing (8px base) ---------- */
+  --s-1:.25rem;--s-2:.5rem;--s-3:.75rem;--s-4:1rem;--s-5:1.5rem;--s-6:2rem;
+  --s-7:3rem;--s-8:4rem;--s-9:6rem;--s-10:8rem;
+  --section-y:clamp(4rem,3rem + 5vw,8rem);
+
+  /* ---------- Layout ---------- */
+  --container:1200px;
+  --container-narrow:860px;
+  --gutter:clamp(1rem,.5rem + 2.5vw,2rem);
+  /* breakpoints (use in @media): 480 / 768 / 1024 / 1280 */
+
+  /* ---------- Shape & depth ---------- */
+  --r-sm:10px;--r-md:16px;--r-lg:24px;--r-pill:999px;
+  --shadow-sm:0 1px 2px rgba(11,27,58,.06),0 1px 1px rgba(11,27,58,.04);
+  --shadow-md:0 8px 24px -8px rgba(29,95,190,.18),0 2px 6px rgba(11,27,58,.05);
+  --shadow-lg:0 24px 60px -20px rgba(29,95,190,.30),0 6px 16px rgba(11,27,58,.06);
+  --ring:0 0 0 3px rgba(56,189,248,.45);
+
+  /* ---------- Motion ---------- */
+  --ease:cubic-bezier(.2,.7,.2,1);
+  --t-fast:150ms;--t-base:260ms;--t-slow:600ms;
+}
+
+html[lang="en"]{--font-body:var(--font-en);--lh-body:var(--lh-body-en)}
+
+/* ---------- Base reset used by every page ---------- */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;font-family:var(--font-body);font-size:var(--fs-body);line-height:var(--lh-body);color:var(--fg);background:var(--bg);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+h1,h2,h3,h4{color:var(--fg-strong);line-height:var(--lh-heading);margin:0;font-weight:var(--fw-bold);letter-spacing:0}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--primary);text-decoration:none}
+:focus-visible{outline:none;box-shadow:var(--ring);border-radius:var(--r-sm)}
+.num,[dir="ltr"],.ltr{direction:ltr;unicode-bidi:isolate}   /* phone, email, 1.88M, 2018… */
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* ---------- Site additions (kept here so components never use raw colors) ---------- */
+:root{
+  --grad-numbers:radial-gradient(700px 360px at 90% 0%,rgba(56,189,248,.16),transparent 60%),var(--c-navy-800);
+  --grad-contact:radial-gradient(800px 420px at 10% 0%,rgba(42,142,219,.45),transparent 60%),
+                 radial-gradient(600px 380px at 100% 100%,rgba(56,189,248,.18),transparent 60%),var(--c-navy-800);
+  --bar-fill:linear-gradient(90deg,rgba(56,189,248,.22),rgba(29,95,190,.14));
+  --nav-blur-bg:rgba(255,255,255,.82);
+  --scrim:rgba(10,22,51,.45);
+  --header-h:76px;
+}
