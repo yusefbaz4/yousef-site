@@ -9,6 +9,10 @@
   var cnt = document.querySelector(".j-count b"), live = document.getElementById("j-live");
   var year = document.querySelector(".amb .year"), glow = document.querySelector(".amb .glow"), hint = document.querySelector(".jhint");
   if (!sts.length) return;
+  /* Phones and small tablets: a normal scrolling page, not one station per screen */
+  var small = window.matchMedia("(max-width:899px), (max-height:500px)");
+  if (small.addEventListener) small.addEventListener("change", function () { location.reload(); });
+  if (small.matches) return;
   doc.classList.add("jmode");
 
   sts.forEach(function (s) { $$("[data-a]", s).forEach(function (el, k) { el.style.setProperty("--k", k); }); });

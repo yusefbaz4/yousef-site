@@ -239,3 +239,27 @@ html[lang="en"] .hello h1{font-size:clamp(2rem,1.1rem + 2.6vw,3.4rem)}
 .j-actions .btn-sm{white-space:nowrap}
 @media (max-width:440px){.j-head .row{gap:var(--s-2)}.brand{gap:.4rem;font-size:var(--fs-small)}.j-actions{gap:var(--s-1)}.j-actions .btn-sm{padding-inline:.7rem;font-size:var(--fs-caption)}.nav-link{padding-inline:var(--s-1);font-size:var(--fs-caption)}}
 @media (max-width:359px){.brand span{display:none}}
+
+/* ---------- Phones and small tablets: plain scrolling page (see js/v3.js) ---------- */
+@media (max-width:899px), (max-height:500px){
+  :root{--j-muted:#A9BCE0;--fs-caption:.875rem;--fs-small:1rem}
+  .j-head{background:var(--c-navy-900);border-block-end:1px solid var(--j-line);padding-block:var(--s-3)}
+  .jhint{display:none}
+  .st{padding-block:var(--s-7)}
+  .st + .st{border-block-start:1px solid var(--j-line)}
+  .st.hello{padding-block-start:calc(var(--header-h) + var(--s-5))}
+  .st__in{grid-template-columns:minmax(0,1fr)}
+  .st p{font-size:var(--fs-body)}
+  .kicker{font-size:var(--fs-small)}
+  .mets .l,.grow .l{font-size:var(--fs-caption)}
+  .hello .ctas .btn{flex:1 1 100%}
+  .face{--arc:100%}
+  .shot{max-block-size:none;object-fit:contain}
+  .shots{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s-3)}
+  .shots picture:first-child{grid-column:1/-1;justify-self:center;max-inline-size:320px}
+  .shots .shot{max-block-size:none}
+}
+@media (max-width:899px), (max-height:500px){
+  .kicker .yr{white-space:nowrap;flex:none}
+  .svc + .small,.tags + .small{margin-block-start:var(--s-4)}
+}
