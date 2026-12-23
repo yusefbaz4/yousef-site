@@ -10,4 +10,14 @@
     <xhtml:link rel="alternate" hreflang="ar" href="https://yusefbaz.com/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://yusefbaz.com/en/"/>
   </url>
+  <url>
+    <loc>https://yusefbaz.com/about/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://yusefbaz.com/about/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yusefbaz.com/en/about/"/>
+  </url>
+  <url>
+    <loc>https://yusefbaz.com/en/about/</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://yusefbaz.com/about/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yusefbaz.com/en/about/"/>
+  </url>
 </urlset>

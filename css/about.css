@@ -1,0 +1,13 @@
+/* About page: a normal scrolling page on top of the v3 styles */
+.about .j-head{background:var(--c-navy-900)}
+.about .amb{position:fixed}
+.about .st{padding-block:var(--s-7) 0}
+.about .st.hello{padding-block-start:calc(var(--header-h) + var(--s-7))}
+.about .hello p{margin-block-end:var(--s-4)}
+.about .st:last-child{padding-block-end:var(--s-8)}
+.timeline{list-style:none;display:grid;gap:var(--s-4);margin-block-end:var(--s-5);border-inline-start:2px solid var(--j-line)}
+.timeline li{position:relative;padding-inline-start:var(--s-5)}
+.timeline li::before{content:"";position:absolute;inset-inline-start:-6px;inset-block-start:.55em;inline-size:10px;block-size:10px;border-radius:50%;background:var(--accent)}
+.timeline .when{font-size:var(--fs-caption);color:var(--accent);font-weight:var(--fw-semibold)}
+.timeline h3{font-size:var(--fs-h3)}
+.about .ctas{display:flex;flex-wrap:wrap;gap:var(--s-3)}

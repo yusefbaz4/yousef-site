@@ -234,3 +234,8 @@ html[lang="ar"] .hello h1{line-height:1.45}
 .shot{max-block-size:min(46vh,380px)}.grow__map{gap:10px;max-inline-size:420px;margin-inline:auto}
 .hello h1{font-size:clamp(2.1rem,1.2rem + 3vw,3.9rem)}.hello h1 .acc{display:block}
 html[lang="en"] .hello h1{font-size:clamp(2rem,1.1rem + 2.6vw,3.4rem)}
+.nav-link{display:inline-flex;align-items:center;min-block-size:44px;padding-inline:var(--s-2);font-size:var(--fs-small);font-weight:var(--fw-semibold);color:var(--j-white);white-space:nowrap}
+.nav-link:hover{color:var(--accent)}
+.j-actions .btn-sm{white-space:nowrap}
+@media (max-width:440px){.j-head .row{gap:var(--s-2)}.brand{gap:.4rem;font-size:var(--fs-small)}.j-actions{gap:var(--s-1)}.j-actions .btn-sm{padding-inline:.7rem;font-size:var(--fs-caption)}.nav-link{padding-inline:var(--s-1);font-size:var(--fs-caption)}}
+@media (max-width:359px){.brand span{display:none}}
